@@ -1,66 +1,11 @@
 <?php
-// ==========================================
-// 🔧 CONFIGURATION: SUBJECTS MENU
-// Structure: Subject → Stage → Year Links
-// ==========================================
 $menu_subjects = [
-    'Maths' => [
-        'link' => 'https://skoolmaths.com/maths/',
-        'icon' => '🔢',
-        'stages' => [
-            'Preschool' => [
-                'Preschool & Reception' => 'https://skoolmaths.com/preschool-maths-lessons-and-activities/',
-            ],
-            'Primary' => [
-                'Year 1 (KS1)' => 'https://skoolmaths.com/year-1-maths-lessons-and-activities/',
-                'Year 2 (KS1)' => 'https://skoolmaths.com/year-2-maths-lessons-and-activities/',
-                'Year 3 (KS2)' => 'https://skoolmaths.com/year-3-maths-lessons-and-activities/',
-                'Year 4 (KS2)' => 'https://skoolmaths.com/year-4-maths-lessons-and-activities/',
-                'Year 5 (KS2)' => 'https://skoolmaths.com/year-5-maths-lessons-and-activities/',
-                'Year 6 (KS2)' => 'https://skoolmaths.com/year-6-maths-lessons-and-activities/',
-            ],
-            'Secondary' => [
-                'Year 7 (KS3)'    => 'https://skoolmaths.com/year-7-maths-lessons-and-activities/',
-                'Year 8 (KS3)'    => 'https://skoolmaths.com/year-8-maths-lessons-and-activities/',
-                'Year 9 (KS3)'    => 'https://skoolmaths.com/year-9-maths-lessons-and-activities/',
-                'Year 10 (KS4)'   => 'https://skoolmaths.com/year-10-maths-lessons-and-activities/',
-                'Year 11 (KS4)'   => 'https://skoolmaths.com/year-11-maths-lessons-and-activities/',
-                'Post-16 (A-Level)' => '/maths/post-16/',
-            ],
-        ],
-    ],
-    'Science' => [
-        'link' => 'https://skoolmaths.com/science/',
-        'icon' => '🔬',
-        'stages' => [
-            'Primary' => [
-                'Year 1' => 'https://skoolmaths.com/year-1-science-lessons-and-activities/',
-                'Year 2' => 'https://skoolmaths.com/year-2-science-lessons-and-activities/',
-                'Year 3' => 'https://skoolmaths.com/year-3-science-lessons-and-activities/',
-                'Year 4' => 'https://skoolmaths.com/year-4-science-lessons-and-activities/',
-                'Year 5' => 'https://skoolmaths.com/year-5-science-lessons-and-activities/',
-                'Year 6' => 'https://skoolmaths.com/year-6-science-lessons-and-activities/',
-            ],
-        ],
-    ],
-    'English' => [
-        'link' => 'https://skoolmaths.com/english/',
-        'icon' => '📚',
-        'stages' => [
-            'Primary' => [
-                'Year 1' => '/english/year-1/',
-                'Year 2' => '/english/year-2/',
-                'Year 3' => '/english/year-3/',
-                'Year 4' => '/english/year-4/',
-                'Year 5' => '/english/year-5/',
-                'Year 6' => '/english/year-6/',
-            ],
-        ],
-    ],
+    'Maths'   => 'https://skoolmaths.com/maths/',
+    'Science' => 'https://skoolmaths.com/science/',
+    'English' => 'https://skoolmaths.com/english/',
 ];
 
-// First subject key — used to pre-activate the mega menu panel
-$first_subject = array_key_first($menu_subjects);
+$cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '/cart/';
 ?>
 
 <div style="height: 90px; width: 100%;"></div>
@@ -93,7 +38,7 @@ $first_subject = array_key_first($menu_subjects);
         height: 100%;
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: 20px;
     }
 
@@ -113,6 +58,7 @@ $first_subject = array_key_first($menu_subjects);
         gap: 6px;
         height: 100%;
         align-items: center;
+        margin-left: 10px;
     }
 
     .sm-menu-item {
@@ -134,6 +80,10 @@ $first_subject = array_key_first($menu_subjects);
         border-radius: 8px;
         transition: background 0.2s, color 0.2s;
         white-space: nowrap;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        cursor: pointer;
     }
     .sm-link:hover,
     .sm-menu-item:hover > .sm-link { color: #22ad91; background: #f0fdf9; }
@@ -146,149 +96,76 @@ $first_subject = array_key_first($menu_subjects);
     .sm-menu-item:hover .sm-caret { transform: rotate(180deg); }
 
     /* =============================================
-       MEGA MENU (Subjects)
+       SUBJECTS DROPDOWN
     ============================================= */
-    .sm-mega {
+    .sm-dropdown {
         position: absolute;
-        top: 90px;
-        left: 50%;
-        transform: translateX(-50%) translateY(12px);
+        top: 100%;
+        left: 0;
+        transform: translateY(10px);
         background: white;
-        border-radius: 0 0 16px 16px;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.14);
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 16px 32px rgba(0,0,0,0.14);
         border-top: 4px solid #ffd166;
         opacity: 0;
         visibility: hidden;
         transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-        display: flex;
-        min-width: 560px;
-        overflow: hidden;
+        min-width: 220px;
+        padding: 8px;
         pointer-events: none;
     }
-    .sm-menu-item:hover .sm-mega {
+    .sm-menu-item:hover > .sm-dropdown,
+    .sm-menu-item:focus-within > .sm-dropdown,
+    .sm-menu-item.sm-open > .sm-dropdown {
         opacity: 1;
         visibility: visible;
-        transform: translateX(-50%) translateY(0);
+        transform: translateY(0);
         pointer-events: auto;
     }
+    .sm-menu-item:focus-within > .sm-link .sm-caret,
+    .sm-menu-item.sm-open > .sm-link .sm-caret { transform: rotate(180deg); }
 
-    /* Left panel: subject selector */
-    .sm-mega-left {
-        width: 190px;
-        background: #f8fafc;
-        border-right: 1px solid #e8f0f8;
-        padding: 12px 0;
-        flex-shrink: 0;
-    }
-
-    .sm-mega-subject-btn {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        padding: 13px 20px;
-        cursor: pointer;
+    .sm-dropdown-link {
+        display: block;
+        padding: 10px 12px;
         font-size: 14px;
         font-weight: 600;
-        color: #334155;
-        transition: all 0.15s;
-        border: none;
-        background: transparent;
-        text-align: left;
-        border-left: 3px solid transparent;
-        text-decoration: none;
-    }
-    .sm-mega-subject-btn:hover,
-    .sm-mega-subject-btn.sm-active {
-        background: #ecfdf5;
-        color: #22ad91;
-        border-left-color: #22ad91;
-    }
-    .sm-mega-subject-icon { font-size: 18px; line-height: 1; }
-
-    /* Right panel: stage + year links */
-    .sm-mega-right {
-        flex: 1;
-        padding: 22px 24px 20px;
-        min-width: 0;
-    }
-
-    .sm-mega-panel { display: none; }
-    .sm-mega-panel.sm-active { display: block; }
-
-    .sm-mega-panel-header {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        margin-bottom: 16px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #f1f5f9;
-    }
-    .sm-mega-panel-title {
-        font-size: 17px;
-        font-weight: 700;
-        color: #1e293b;
-    }
-    .sm-mega-panel-all {
-        font-size: 12px;
-        font-weight: 600;
-        color: #22ad91;
-        text-decoration: none;
-    }
-    .sm-mega-panel-all:hover { text-decoration: underline; }
-
-    .sm-mega-stages { display: flex; flex-direction: column; gap: 16px; }
-
-    .sm-mega-stage-label {
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #94a3b8;
-        margin-bottom: 6px;
-    }
-
-    .sm-mega-years { display: flex; flex-direction: column; gap: 1px; }
-
-    .sm-mega-year-link {
-        display: block;
-        padding: 7px 10px;
-        font-size: 13.5px;
-        font-weight: 500;
         color: #475569;
         text-decoration: none;
         border-radius: 6px;
         transition: all 0.15s;
     }
-    .sm-mega-year-link:hover {
+    .sm-dropdown-link:hover {
         background: #f0fdf9;
         color: #22ad91;
-        padding-left: 14px;
     }
 
     /* =============================================
-       ACTION BUTTONS
+       ACTIONS
     ============================================= */
-    .sm-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
-
-    .sm-btn {
-        padding: 11px 22px;
-        border-radius: 50px;
-        font-weight: 700;
-        font-size: 13.5px;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: transform 0.2s, box-shadow 0.2s;
+    .sm-actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+    .sm-cart-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        justify-content: center;
+        text-decoration: none;
+        background: #f1f5f9;
+        color: #1e293b;
+        font-size: 20px;
+        transition: background 0.2s, transform 0.2s;
     }
-    .sm-btn:hover { transform: translateY(-2px); }
-
-    .sm-btn-plans  { background: #ffd166; color: #1e293b; }
-    .sm-btn-login  { color: #22ad91; background: #ecfdf5; border: 1px solid rgba(34,173,145,0.25); }
-    .sm-btn-dashboard { color: #22ad91; background: #ecfdf5; border: 1px solid rgba(34,173,145,0.25); }
-    .sm-btn-logout { color: #ef4444; background: transparent; border: 1px solid rgba(239,68,68,0.2); }
+    .sm-cart-link:hover {
+        background: #ecfdf5;
+        transform: translateY(-1px);
+    }
 
     /* =============================================
        HAMBURGER
@@ -299,6 +176,7 @@ $first_subject = array_key_first($menu_subjects);
         cursor: pointer;
         color: #1e293b;
         padding: 10px;
+        margin-left: 2px;
         line-height: 1;
         border: none;
         background: transparent;
@@ -314,7 +192,6 @@ $first_subject = array_key_first($menu_subjects);
     ============================================= */
     @media (max-width: 1024px) {
         .sm-nav     { display: none; }
-        .sm-actions { display: none; }
         .sm-hamburger { display: block; }
 
         #mobileDrawer.mobile-menu-active {
@@ -340,6 +217,7 @@ $first_subject = array_key_first($menu_subjects);
         .mob-item {
             border-bottom: 1px solid #f1f5f9;
         }
+        .mob-link,
         .mob-toggle {
             display: flex;
             align-items: center;
@@ -358,68 +236,32 @@ $first_subject = array_key_first($menu_subjects);
         .mob-caret { font-size: 10px; opacity: 0.4; transition: transform 0.2s; }
         .mob-item.mob-open .mob-caret { transform: rotate(180deg); }
 
-        /* --- Mobile subject accordion (level 2) --- */
+        /* --- Mobile subject list --- */
         .mob-subjects { display: none; padding: 0 0 10px 12px; }
         .mob-item.mob-open > .mob-subjects { display: block; }
 
-        .mob-subject-item { border-left: 3px solid #ffd166; margin-bottom: 8px; }
-
-        .mob-subject-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 11px 14px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #1e293b;
-            text-decoration: none;
-            cursor: pointer;
-            background: #f8fafc;
-            border: none;
-            width: 100%;
-            text-align: left;
-        }
-        .mob-subject-item.mob-open .mob-subject-toggle { color: #22ad91; }
-        .mob-subject-item.mob-open .mob-caret { transform: rotate(180deg); }
-
-        /* --- Mobile stages (level 3) --- */
-        .mob-stages { display: none; padding: 8px 14px 12px; background: #f8fafc; }
-        .mob-subject-item.mob-open > .mob-stages { display: block; }
-
-        .mob-stage-label {
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #94a3b8;
-            margin: 10px 0 5px;
-        }
-        .mob-stage-label:first-child { margin-top: 0; }
-
-        .mob-year-link {
+        .mob-subject-link {
             display: block;
-            padding: 8px 10px;
-            font-size: 14px;
+            padding: 11px 8px;
+            font-size: 15px;
+            font-weight: 500;
             color: #475569;
             text-decoration: none;
-            border-radius: 6px;
-            font-weight: 500;
         }
-        .mob-year-link:hover, .mob-year-link:active { color: #22ad91; background: #ecfdf5; }
+        .mob-subject-link:hover,
+        .mob-subject-link:active {
+            color: #22ad91;
+        }
 
-        /* --- Mobile action buttons --- */
-        .mob-actions {
+        .mob-cart-wrap {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 28px;
+            justify-content: flex-start;
+            margin-top: 24px;
         }
-        .mob-actions .sm-btn {
-            width: 100%;
-            justify-content: center;
-            padding: 15px;
-            font-size: 15px;
-            border-radius: 12px;
+        .mob-cart-wrap .sm-cart-link {
+            width: 46px;
+            height: 46px;
+            font-size: 22px;
         }
     }
 
@@ -428,11 +270,6 @@ $first_subject = array_key_first($menu_subjects);
         #mobileDrawer { display: none !important; }
     }
 </style>
-
-<?php
-// Build data attribute for JS mega menu activation
-$subject_keys = array_keys($menu_subjects);
-?>
 
 <div class="sm-header">
     <div class="sm-container">
@@ -450,76 +287,39 @@ $subject_keys = array_keys($menu_subjects);
                 <a href="<?php echo esc_url( home_url() ); ?>" class="sm-link">Home</a>
             </div>
 
-            <!-- Subjects Mega Menu -->
-            <div class="sm-menu-item">
-                <a href="#" class="sm-link" aria-haspopup="true" aria-expanded="false">
+            <!-- Subjects Dropdown -->
+            <div class="sm-menu-item sm-menu-item--subjects">
+                <button type="button" class="sm-link sm-subjects-toggle" aria-haspopup="true" aria-expanded="false">
                     Subjects <span class="sm-caret">▼</span>
-                </a>
+                </button>
+                <div class="sm-dropdown" role="menu" aria-label="Subjects menu">
+                    <?php foreach ( $menu_subjects as $subject => $subject_link ) : ?>
+                        <a href="<?php echo esc_url( $subject_link ); ?>" class="sm-dropdown-link" role="menuitem"><?php echo esc_html( $subject ); ?></a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
 
-                <div class="sm-mega" role="region" aria-label="Subjects menu">
+            <div class="sm-menu-item">
+                <a href="/plans-pricing/" class="sm-link">Plans &amp; Pricing</a>
+            </div>
 
-                    <!-- Left: subject selector -->
-                    <div class="sm-mega-left">
-                        <?php foreach ( $menu_subjects as $subject => $data ) :
-                            $slug = sanitize_title( $subject );
-                            $is_first = ( $subject === $first_subject );
-                        ?>
-                        <button
-                            class="sm-mega-subject-btn<?php echo $is_first ? ' sm-active' : ''; ?>"
-                            data-panel="panel-<?php echo esc_attr( $slug ); ?>"
-                            aria-controls="panel-<?php echo esc_attr( $slug ); ?>"
-                        >
-                            <span class="sm-mega-subject-icon"><?php echo $data['icon']; ?></span>
-                            <?php echo esc_html( $subject ); ?>
-                        </button>
-                        <?php endforeach; ?>
-                    </div>
+            <div class="sm-menu-item">
+                <a href="/shop-online/" class="sm-link">Shop</a>
+            </div>
 
-                    <!-- Right: year/stage panels -->
-                    <div class="sm-mega-right">
-                        <?php foreach ( $menu_subjects as $subject => $data ) :
-                            $slug = sanitize_title( $subject );
-                            $is_first = ( $subject === $first_subject );
-                        ?>
-                        <div
-                            class="sm-mega-panel<?php echo $is_first ? ' sm-active' : ''; ?>"
-                            id="panel-<?php echo esc_attr( $slug ); ?>"
-                        >
-                            <div class="sm-mega-panel-header">
-                                <span class="sm-mega-panel-title"><?php echo $data['icon']; ?> <?php echo esc_html( $subject ); ?></span>
-                                <a href="<?php echo esc_url( $data['link'] ); ?>" class="sm-mega-panel-all">All <?php echo esc_html( $subject ); ?> →</a>
-                            </div>
-                            <div class="sm-mega-stages">
-                                <?php foreach ( $data['stages'] as $stage => $years ) : ?>
-                                <div>
-                                    <div class="sm-mega-stage-label"><?php echo esc_html( $stage ); ?></div>
-                                    <div class="sm-mega-years">
-                                        <?php foreach ( $years as $year_label => $year_link ) : ?>
-                                        <a href="<?php echo esc_url( $year_link ); ?>" class="sm-mega-year-link"><?php echo esc_html( $year_label ); ?></a>
-                                        <?php endforeach; ?>
-                                    </div>
-                                </div>
-                                <?php endforeach; ?>
-                            </div>
-                        </div>
-                        <?php endforeach; ?>
-                    </div>
-
-                </div><!-- .sm-mega -->
-            </div><!-- Subjects item -->
+            <div class="sm-menu-item">
+                <?php if ( is_user_logged_in() ) : ?>
+                    <a href="/my-account/" class="sm-link">Dashboard</a>
+                <?php else : ?>
+                    <a href="/my-account/" class="sm-link">Login</a>
+                <?php endif; ?>
+            </div>
 
         </nav>
 
-        <!-- Desktop Actions -->
+        <!-- Desktop Cart -->
         <div class="sm-actions">
-            <a href="/plans-pricing/" class="sm-btn sm-btn-plans">Plans &amp; Pricing</a>
-            <a href="/shop-online/" class="sm-btn" style="color:#1e293b; background:#f1f5f9;">🛒 Shop</a>
-            <?php if ( is_user_logged_in() ) : ?>
-                <a href="/my-account/" class="sm-btn sm-btn-dashboard">Dashboard</a>
-                <a href="<?php echo esc_url( wp_logout_url( home_url() ) ); ?>" class="sm-btn sm-btn-logout">Logout</a>
-            <?php else : ?>
-                <a href="/my-account/" class="sm-btn sm-btn-login">Login</a>
-            <?php endif; ?>
+            <a href="<?php echo esc_url( $cart_url ); ?>" class="sm-cart-link" aria-label="Cart">🛒</a>
         </div>
 
         <!-- Hamburger -->
@@ -536,40 +336,35 @@ $subject_keys = array_keys($menu_subjects);
 (function () {
 
     /* =============================================
-       DESKTOP MEGA MENU: subject panel switching
+       DESKTOP SUBJECTS TOGGLE (click support)
     ============================================= */
-    document.querySelectorAll('.sm-mega-subject-btn').forEach(function (btn) {
-        btn.addEventListener('mouseenter', function () {
-            var panelId = this.dataset.panel;
-            // Deactivate all
-            document.querySelectorAll('.sm-mega-subject-btn').forEach(function (b) { b.classList.remove('sm-active'); });
-            document.querySelectorAll('.sm-mega-panel').forEach(function (p) { p.classList.remove('sm-active'); });
-            // Activate selected
-            this.classList.add('sm-active');
-            var panel = document.getElementById(panelId);
-            if (panel) panel.classList.add('sm-active');
+    var subjectsItem = document.querySelector('.sm-menu-item--subjects');
+    var subjectsToggle = subjectsItem ? subjectsItem.querySelector('.sm-subjects-toggle') : null;
+
+    if (subjectsItem && subjectsToggle) {
+        subjectsToggle.addEventListener('click', function (event) {
+            event.preventDefault();
+            var nextState = !subjectsItem.classList.contains('sm-open');
+            subjectsItem.classList.toggle('sm-open', nextState);
+            subjectsToggle.setAttribute('aria-expanded', nextState ? 'true' : 'false');
         });
-    });
+
+        document.addEventListener('click', function (event) {
+            if (subjectsItem.contains(event.target)) return;
+            subjectsItem.classList.remove('sm-open');
+            subjectsToggle.setAttribute('aria-expanded', 'false');
+        });
+    }
 
     /* =============================================
        MOBILE DRAWER BUILD
     ============================================= */
     var subjectsData = <?php
         $js_subjects = [];
-        foreach ( $menu_subjects as $subject => $data ) {
-            $stages_js = [];
-            foreach ( $data['stages'] as $stage => $years ) {
-                $years_js = [];
-                foreach ( $years as $label => $url ) {
-                    $years_js[] = [ 'label' => $label, 'url' => $url ];
-                }
-                $stages_js[] = [ 'label' => $stage, 'years' => $years_js ];
-            }
+        foreach ( $menu_subjects as $subject => $link ) {
             $js_subjects[] = [
                 'label'  => $subject,
-                'link'   => $data['link'],
-                'icon'   => $data['icon'],
-                'stages' => $stages_js,
+                'link'   => $link,
             ];
         }
         echo json_encode( $js_subjects, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
@@ -577,7 +372,7 @@ $subject_keys = array_keys($menu_subjects);
 
     var isLoggedIn = <?php echo is_user_logged_in() ? 'true' : 'false'; ?>;
     var homeUrl    = <?php echo json_encode( esc_url( home_url() ) ); ?>;
-    var logoutUrl  = <?php echo json_encode( esc_url( wp_logout_url( home_url() ) ) ); ?>;
+    var cartUrl    = <?php echo json_encode( esc_url( $cart_url ) ); ?>;
 
     function buildMobileDrawer() {
         var drawer = document.getElementById('mobileDrawer');
@@ -587,42 +382,23 @@ $subject_keys = array_keys($menu_subjects);
         var html = '';
 
         /* -- Home -- */
-        html += '<div class="mob-item"><a href="' + homeUrl + '" class="mob-toggle" style="text-decoration:none;">Home</a></div>';
+        html += '<div class="mob-item"><a href="' + homeUrl + '" class="mob-link">Home</a></div>';
 
-        /* -- Subjects accordion -- */
-        html += '<div class="mob-item" id="mobSubjectsItem">';
+        /* -- Subjects dropdown -- */
+        html += '<div class="mob-item">';
         html += '<button class="mob-toggle" onclick="smMobToggle(this)">Subjects <span class="mob-caret">▼</span></button>';
         html += '<div class="mob-subjects">';
 
         subjectsData.forEach(function (subject) {
-            var sid = 'mob-subj-' + subject.label.replace(/\s+/g, '-').toLowerCase();
-            html += '<div class="mob-subject-item" id="' + sid + '">';
-            html += '<button class="mob-subject-toggle" onclick="smMobSubjectToggle(this)">';
-            html += subject.icon + ' ' + subject.label + ' <span class="mob-caret">▼</span></button>';
-            html += '<div class="mob-stages">';
-            subject.stages.forEach(function (stage) {
-                html += '<div class="mob-stage-label">' + stage.label + '</div>';
-                stage.years.forEach(function (yr) {
-                    html += '<a href="' + yr.url + '" class="mob-year-link">' + yr.label + '</a>';
-                });
-            });
-            html += '<a href="' + subject.link + '" class="mob-year-link" style="color:#22ad91;font-weight:600;margin-top:6px;">All ' + subject.label + ' →</a>';
-            html += '</div></div>'; // .mob-stages .mob-subject-item
+            html += '<a href="' + subject.link + '" class="mob-subject-link">' + subject.label + '</a>';
         });
 
         html += '</div></div>'; // .mob-subjects .mob-item
 
-        /* -- Actions -- */
-        html += '<div class="mob-actions">';
-        html += '<a href="/plans-pricing/" class="sm-btn sm-btn-plans">Plans &amp; Pricing</a>';
-        html += '<a href="/shop-online/" class="sm-btn" style="color:#1e293b;background:#f1f5f9;">🛒 Shop</a>';
-        if (isLoggedIn) {
-            html += '<a href="/my-account/" class="sm-btn sm-btn-dashboard">Dashboard</a>';
-            html += '<a href="' + logoutUrl + '" class="sm-btn sm-btn-logout">Logout</a>';
-        } else {
-            html += '<a href="/my-account/" class="sm-btn sm-btn-login">Login</a>';
-        }
-        html += '</div>';
+        html += '<div class="mob-item"><a href="/plans-pricing/" class="mob-link">Plans &amp; Pricing</a></div>';
+        html += '<div class="mob-item"><a href="/shop-online/" class="mob-link">Shop</a></div>';
+        html += '<div class="mob-item"><a href="/my-account/" class="mob-link">' + (isLoggedIn ? 'Dashboard' : 'Login') + '</a></div>';
+        html += '<div class="mob-cart-wrap"><a href="' + cartUrl + '" class="sm-cart-link" aria-label="Cart">🛒</a></div>';
 
         drawer.innerHTML = html;
     }
@@ -642,15 +418,6 @@ $subject_keys = array_keys($menu_subjects);
 
     window.smMobToggle = function (btn) {
         var item = btn.closest('.mob-item');
-        item.classList.toggle('mob-open');
-    };
-
-    window.smMobSubjectToggle = function (btn) {
-        var item = btn.closest('.mob-subject-item');
-        // Close siblings
-        item.closest('.mob-subjects').querySelectorAll('.mob-subject-item').forEach(function (el) {
-            if (el !== item) el.classList.remove('mob-open');
-        });
         item.classList.toggle('mob-open');
     };
 
