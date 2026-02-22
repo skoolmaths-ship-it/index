@@ -30,9 +30,173 @@
             min-height: 100vh;
             padding: 20px;
             overflow-x: hidden;
+            width: 100%;
         }
  
         * { box-sizing: border-box; }
+
+        .site-header {
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 16px;
+            z-index: 20;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .nav-main {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-main > li { position: relative; }
+
+        .nav-link,
+        .subjects-toggle,
+        .cart-link,
+        .mobile-link,
+        .mobile-subjects-toggle {
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .nav-link,
+        .subjects-toggle {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 6px 0;
+        }
+
+        .subjects-toggle::after {
+            content: "▾";
+            margin-left: 6px;
+            font-size: 0.75rem;
+        }
+
+        .nav-link:hover,
+        .subjects-toggle:hover,
+        .cart-link:hover {
+            color: #bbf7d0;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 160px;
+            display: none;
+            list-style: none;
+            margin: 0;
+            padding: 8px 0;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            z-index: 30;
+        }
+
+        .has-dropdown.open .dropdown-menu { display: block; }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 8px 14px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f0fdfa;
+            color: var(--brand-dark);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cart-link {
+            color: var(--text-light);
+            line-height: 1;
+            font-size: 1.25rem;
+        }
+
+        .hamburger-btn {
+            display: none;
+            margin-left: auto;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: none;
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .mobile-menu.open { display: flex; }
+
+        .mobile-link,
+        .mobile-subjects-toggle {
+            color: var(--text-dark);
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            padding: 8px 6px;
+        }
+
+        .mobile-subjects-toggle::after {
+            content: "▾";
+            float: right;
+            font-size: 0.75rem;
+        }
+
+        .mobile-subjects-menu {
+            display: none;
+            flex-direction: column;
+            padding-left: 14px;
+        }
+
+        .mobile-subjects-menu.open { display: flex; }
+
+        .mobile-subjects-menu .mobile-link {
+            font-weight: 500;
+            padding: 6px 0;
+        }
+
+        #safari-game-root {
+            width: 100%;
+            max-width: 1100px;
+        }
  
         .game-header { text-align: center; margin-bottom: 20px; z-index: 10; }
         .game-header h1 {
@@ -164,14 +328,70 @@
         }
         
         #audio-toggle {
-            position: absolute; top: 20px; right: 20px;
+            position: absolute; top: 84px; right: 20px;
             background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
             color: white; padding: 5px 10px; border-radius: 20px; cursor: pointer; font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                padding: 10px 12px;
+            }
+
+            .nav-main,
+            .nav-right {
+                display: none;
+            }
+
+            .hamburger-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #audio-toggle {
+                top: 80px;
+                right: 12px;
+            }
         }
     </style>
 </head>
 <body>
- 
+    <header class="site-header">
+        <nav class="top-nav" aria-label="Primary navigation">
+            <ul class="nav-main">
+                <li><a class="nav-link" href="/">Home</a></li>
+                <li class="has-dropdown">
+                    <button class="subjects-toggle" id="subjects-toggle" aria-expanded="false" aria-controls="subjects-dropdown">Subjects</button>
+                    <ul class="dropdown-menu" id="subjects-dropdown">
+                        <li><a href="/maths">Maths</a></li>
+                        <li><a href="/science">Science</a></li>
+                        <li><a href="/english">English</a></li>
+                    </ul>
+                </li>
+                <li><a class="nav-link" href="/membership">Plans &amp; Pricing</a></li>
+                <li><a class="nav-link" href="/shop">Shop</a></li>
+            </ul>
+            <div class="nav-right">
+                <a class="nav-link" id="desktop-auth-link" href="/login">Login</a>
+                <a class="cart-link" href="/cart" aria-label="Cart">🛒</a>
+            </div>
+            <button class="hamburger-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">☰</button>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+            <a class="mobile-link" href="/">Home</a>
+            <button class="mobile-subjects-toggle" id="mobile-subjects-toggle" aria-expanded="false" aria-controls="mobile-subjects-menu">Subjects</button>
+            <div class="mobile-subjects-menu" id="mobile-subjects-menu">
+                <a class="mobile-link" href="/maths">Maths</a>
+                <a class="mobile-link" href="/science">Science</a>
+                <a class="mobile-link" href="/english">English</a>
+            </div>
+            <a class="mobile-link" href="/membership">Plans &amp; Pricing</a>
+            <a class="mobile-link" href="/shop">Shop</a>
+            <a class="mobile-link" id="mobile-auth-link" href="/login">Login</a>
+            <a class="mobile-link" href="/cart" aria-label="Cart">Cart 🛒</a>
+        </div>
+    </header>
     <button id="audio-toggle" onclick="toggleAudio()">🔊 Sound: ON</button>
     <canvas id="confetti-canvas"></canvas>
  
@@ -233,6 +453,109 @@
         let gameState = { p1: { pos: 0, score: 0 }, p2: { pos: 0, score: 0 }, turn: 'p1', rolling: false, gameOver: false };
         let questionHistory = new Set(); // Stores used question signatures to prevent repeats
         let audioEnabled = true;
+
+        function hasTruthyStorageValue(key) {
+            try {
+                const value = localStorage.getItem(key);
+                return Boolean(value) && value !== 'false' && value !== '0' && value !== 'null';
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function isUserLoggedIn() {
+            if (document.body.dataset.loggedIn === 'true') return true;
+            if (typeof window.isLoggedIn === 'boolean') return window.isLoggedIn;
+            return hasTruthyStorageValue('isLoggedIn') ||
+                hasTruthyStorageValue('loggedIn') ||
+                hasTruthyStorageValue('authToken') ||
+                hasTruthyStorageValue('token');
+        }
+
+        function updateAuthLinks() {
+            const loggedIn = isUserLoggedIn();
+            const label = loggedIn ? 'Dashboard' : 'Login';
+            const href = loggedIn ? '/dashboard' : '/login';
+            const desktopLink = document.getElementById('desktop-auth-link');
+            const mobileLink = document.getElementById('mobile-auth-link');
+
+            if (desktopLink) {
+                desktopLink.textContent = label;
+                desktopLink.href = href;
+            }
+
+            if (mobileLink) {
+                mobileLink.textContent = label;
+                mobileLink.href = href;
+            }
+        }
+
+        function setupNavigation() {
+            const subjectsToggle = document.getElementById('subjects-toggle');
+            const subjectsMenu = document.getElementById('subjects-dropdown');
+            const dropdownRoot = subjectsToggle ? subjectsToggle.closest('.has-dropdown') : null;
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileSubjectsToggle = document.getElementById('mobile-subjects-toggle');
+            const mobileSubjectsMenu = document.getElementById('mobile-subjects-menu');
+
+            if (subjectsToggle && subjectsMenu && dropdownRoot) {
+                subjectsToggle.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    dropdownRoot.classList.toggle('open');
+                    subjectsToggle.setAttribute('aria-expanded', dropdownRoot.classList.contains('open').toString());
+                });
+            }
+
+            if (mobileMenuToggle && mobileMenu) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('open');
+                    mobileMenuToggle.setAttribute('aria-expanded', mobileMenu.classList.contains('open').toString());
+                });
+            }
+
+            if (mobileSubjectsToggle && mobileSubjectsMenu) {
+                mobileSubjectsToggle.addEventListener('click', () => {
+                    mobileSubjectsMenu.classList.toggle('open');
+                    mobileSubjectsToggle.setAttribute('aria-expanded', mobileSubjectsMenu.classList.contains('open').toString());
+                });
+            }
+
+            if (mobileMenu) {
+                mobileMenu.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('open');
+                        if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            document.addEventListener('click', (event) => {
+                if (dropdownRoot && subjectsToggle && !dropdownRoot.contains(event.target)) {
+                    dropdownRoot.classList.remove('open');
+                    subjectsToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    if (dropdownRoot && subjectsToggle) {
+                        dropdownRoot.classList.remove('open');
+                        subjectsToggle.setAttribute('aria-expanded', 'false');
+                    }
+                    if (mobileMenu && mobileMenuToggle) {
+                        mobileMenu.classList.remove('open');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                    if (mobileSubjectsMenu && mobileSubjectsToggle) {
+                        mobileSubjectsMenu.classList.remove('open');
+                        mobileSubjectsToggle.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+
+            updateAuthLinks();
+        }
  
         /* --- AUDIO SYSTEM (Synthesizer) --- */
         const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -672,7 +995,10 @@
             animate();
         }
  
-        window.onload = init;
+        window.onload = () => {
+            setupNavigation();
+            init();
+        };
         window.onresize = () => {
              const canvas = document.getElementById('confetti-canvas');
              canvas.width = window.innerWidth;
